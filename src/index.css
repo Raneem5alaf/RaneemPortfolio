@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-ice: #eaf2fe;
+    --bg-ice-dot: #d6e4f9;
+    --ink-dark: #18181b;
+    --ink-muted: #526075;
+    --accent-orange: #ff6b1a;
+    --accent-blue: #2488f5;
+    --accent-amber: #f5b731;
+  }
+
+  html,
+  body {
+    background-color: var(--bg-ice);
+    color: var(--ink-dark);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+.bg-ice-grid {
+  background-color: #eaf2fe;
+  background-image: radial-gradient(#d2e0f6 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+.font-display {
+  font-family: "Bricolage Grotesque", sans-serif;
+}
+
+.font-pixel {
+  font-family: "Silkscreen", monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (pointer: fine) {
+  html.has-robot-cursor,
+  html.has-robot-cursor * {
+    cursor: none !important;
+  }
+
+  html.has-robot-cursor input,
+  html.has-robot-cursor textarea {
+    cursor: text !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
