@@ -170,7 +170,7 @@ export const NavigateHub: React.FC<NavigateHubProps> = ({ onSelectDestination })
       className="relative min-h-screen w-full overflow-hidden select-none"
     >
       {/* Top-right pixel title matching video frames 00:02 - 00:11 */}
-      <div className="pt-16 sm:pt-7 px-6 sm:pr-24 text-right pointer-events-none">
+      <div className="pt-16 sm:pt-7 px-6 sm:pr-32 text-right pointer-events-none">
         <h1 className="font-pixel text-2xl sm:text-4xl font-bold tracking-tight text-[#18181B]">
           RANEEM ALKHALDI
         </h1>

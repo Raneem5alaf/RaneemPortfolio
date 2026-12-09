@@ -15,10 +15,10 @@ const STORAGE_LIKED_KEY = 'raneem_portfolio_has_liked';
 const STORAGE_GITHUB_KEY = 'raneem_portfolio_github_url';
 
 export default function App() {
-  const [currentView, setCurrentView] = useState<PageView>('portfolio');
+  const [currentView, setCurrentView] = useState<PageView>('hub');
   const [pendingView, setPendingView] = useState<PageView | null>(null);
   const [loadingAccent, setLoadingAccent] = useState<'orange' | 'navy'>('orange');
-  const [historyStack, setHistoryStack] = useState<PageView[]>(['portfolio']);
+  const [historyStack, setHistoryStack] = useState<PageView[]>(['hub']);
 
   const [likes, setLikes] = useState<number>(() => {
     try {
@@ -82,15 +82,15 @@ export default function App() {
 
   const handleBack = () => {
     if (pendingView) return;
-    if (currentView === 'hub') {
-      navigateWithLoading('portfolio', 'navy');
-      return;
-    }
     if (historyStack.length > 1) {
       const nextStack = historyStack.slice(0, -1);
       const prevView = nextStack[nextStack.length - 1];
       setHistoryStack(nextStack);
       setCurrentView(prevView);
+      return;
+    }
+    if (currentView === 'hub') {
+      navigateWithLoading('portfolio', 'navy');
     } else {
       navigateWithLoading('hub', 'orange');
     }
